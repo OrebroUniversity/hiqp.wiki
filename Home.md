@@ -1,28 +1,10 @@
-# The HiQP Tutorials
-
-### About
-Marcus A Johansson
-
-### Available geometric primitives
-- GeometricPoint
-- GeometricLine
-- GeometricPlane
-- GeometricBox
-- GeometricCylinder
-- GeometricSphere
-- GeometricCapsule (not available yet)
-
-### Available tasks
-- TaskJntLimits, set joint position and velocity limitations. Uses its own task dynamics.
-- TaskJntConfig, set one joint's position
-- TaskFullPose, set all joint's positions
-- TaskGeometricProjection, project one geometric primitive onto another
-- TaskGeometricAlignment, align one geometric primitive with another
-
-### Available task dynamics
-- DynamicsFirstOrder, exponential decay
-- DynamicsMinimalJerk, minimizes the jerk of the motion throughout the movement
-- DynamicsJntLimits, special dynamics used by the TaskJntLimits task
-
-
-
+# Process for adding functionality to HiQP
+1. Set up a new enhancement issue stating:
+ - the problem the new functionality is supposed to solve
+ - the new functionality, how it solves the problem
+ - suggestion for a way to implement it
+ - suggestion for how to test/evaluate it
+2. The enhancement issue is reviewed and approved in the enhancement issue.
+3. The new functionality is implemented and tested in a separate branch.
+4. When the functionality is properly implemented a pull-request to the devel branch is made.
+5. Eventually the new functionality ends up on master.
