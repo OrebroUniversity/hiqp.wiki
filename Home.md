@@ -11,10 +11,12 @@
 
 # Regarding implementation details on GeometricPrimitiveMap
 The interface of GeometricPrimitiveMap is designed to always require the type of the geometric primitive to operate on when calling for instance getGeometricPrimitive. Another solution could be to store a type identifier in each subclass of GeometricPrimitive, which can be used once a GeometricPrimitive pointer has been gotten from the map to downcast it to the actual subclass. This latter design choice contains code smells, and the usage of such coding styles will lead to code defects. To quote:
-"Dynamic casts are generally a code smell.
+
+_"Dynamic casts are generally a code smell.
 
 Assuming you are using dependency inversion correctly, any dynamic casts in your code should be to a base class.  And thanks to the implementation details behind dynamic casts, casting to the base is nearly free.
 
 My guess is you are forgetting your SOLID development principles, particularly the L and D.  You should have interfaces for everything, and everything that satisfies the interface is interchangeable. If you need to do a dynamic cast to anything other than the base interface you are probably too dependent on the concrete types.
 
-Invariably over time these grow into serious code defects."
+Invariably over time these grow into serious code defects."_
+- https://www.gamedev.net/topic/671003-c-dynamic-cast/
